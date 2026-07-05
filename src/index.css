@@ -1,0 +1,263 @@
+@import url('https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@1,500;1,700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  /* Editorial Palette */
+  --color-bg: #F4F1EB; /* Warm sand/cream base */
+  --color-bg-secondary: #EAE6DF;
+  --color-surface: #FFFFFF;
+  --color-surface-hover: #F9F9F9;
+  --color-border: #D1CDDA;
+  --color-border-subtle: #E2DFE9;
+  
+  --color-text-primary: #111111;
+  --color-text-secondary: #4A4A4A;
+  --color-text-tertiary: #71717A;
+  
+  --color-accent: #E56B55; /* Soft coral/orange accent */
+  --color-accent-hover: #D9534F;
+  --color-accent-muted: rgba(229, 107, 85, 0.15);
+  
+  --color-teal-shadow: #19525C;
+  --color-teal-highlight: #A8D5C8;
+
+  /* Typography */
+  --font-display: 'Archivo Black', system-ui, sans-serif;
+  --font-accent: 'Playfair Display', Georgia, serif;
+  --font-body: 'Inter', system-ui, sans-serif;
+
+  /* Font Sizes - Fluid Typography */
+  --text-display: clamp(3rem, 6vw + 1rem, 5rem);
+  --text-h1: clamp(2.5rem, 5vw + 1rem, 4.5rem);
+  --text-h2: clamp(2rem, 4vw + 1rem, 3rem);
+  --text-h3: clamp(1.5rem, 3vw + 0.5rem, 2rem);
+  --text-h4: clamp(1.25rem, 2vw + 0.5rem, 1.5rem);
+  --text-body-lg: clamp(1.125rem, 1.5vw + 0.5rem, 1.25rem);
+  --text-body: 1.125rem;
+  --text-body-sm: 0.875rem;
+  --text-caption: 0.75rem;
+
+  /* Spacing - Fluid Layouts */
+  --spacing-section: clamp(5rem, 10vw, 10rem);
+  --spacing-block: clamp(3rem, 6vw, 5rem);
+  --spacing-element: clamp(1.5rem, 3vw, 2rem);
+
+  /* Container */
+  --container-max: min(94vw, 160rem);
+  --container-narrow: min(85vw, 90rem);
+
+  /* Border Radius */
+  --radius-sm: 0px;
+  --radius-md: 0px;
+  --radius-lg: 0px;
+  --radius-xl: 0px;
+  --radius-full: 9999px;
+
+  /* Transitions */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --duration-fast: 150ms;
+  --duration-normal: 300ms;
+  --duration-slow: 500ms;
+}
+
+/* ─── Base Styles ────────────────────────────────────────────────── */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Global Focus Styles for Accessibility */
+*:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+body {
+  font-family: var(--font-body);
+  background: linear-gradient(135deg, #E2DFE9 0%, #F4F1EB 100%);
+  background-attachment: fixed;
+  color: var(--color-text-primary);
+  line-height: 1.6;
+  overflow-x: hidden;
+  min-height: 100vh;
+}
+
+/* ─── Typography ─────────────────────────────────────────────────── */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-display);
+  font-weight: 900;
+  line-height: 1.4;
+  letter-spacing: -0.04em;
+  text-transform: uppercase;
+}
+
+.font-accent {
+  font-family: var(--font-accent);
+  font-style: italic;
+  font-weight: 500;
+  text-transform: none;
+  letter-spacing: normal;
+}
+
+/* ─── Selection ──────────────────────────────────────────────────── */
+::selection {
+  background-color: var(--color-text-primary);
+  color: var(--color-surface);
+}
+
+/* ─── Focus Styles ───────────────────────────────────────────────── */
+:focus-visible {
+  outline: 2px solid var(--color-text-primary);
+  outline-offset: 4px;
+}
+
+/* ─── Grain Texture Overlay ──────────────────────────────────────── */
+.grain-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0.04;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ─── Utility Classes ────────────────────────────────────────────── */
+.container-main {
+  width: 100%;
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+.container-narrow {
+  width: 100%;
+  max-width: var(--container-narrow);
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+/* Pill CTA Style */
+.btn-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  padding: 1rem 2rem;
+  border-radius: var(--radius-full);
+  background-color: var(--color-text-primary);
+  color: var(--color-surface);
+  font-weight: 700;
+  font-size: 0.875rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  transition: all var(--duration-normal) var(--ease-out-expo);
+  border: 2px solid transparent;
+  box-shadow: 0 4px 14px 0 rgba(0,0,0,0.1);
+}
+
+.btn-pill:hover {
+  background-color: transparent;
+  color: var(--color-text-primary);
+  border-color: var(--color-text-primary);
+  transform: translateY(-2px) scale(1.02);
+  box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+}
+
+.btn-pill-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  padding: 1rem 2rem;
+  border-radius: var(--radius-full);
+  background-color: transparent;
+  color: var(--color-text-primary);
+  border: 2px solid var(--color-text-primary);
+  font-weight: 700;
+  font-size: 0.875rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  transition: all var(--duration-normal) var(--ease-out-expo);
+}
+
+.btn-pill-outline:hover {
+  background-color: var(--color-text-primary);
+  color: var(--color-surface);
+}
+
+/* ─── Layered Card Style ─────────────────────────────────────────── */
+.layered-card {
+  background-color: var(--color-surface);
+  padding: clamp(1.5rem, 4vw, 2.5rem);
+  box-shadow: 0.5rem 0.5rem 0px 0px rgba(17,17,17,0.1);
+  border: 1px solid var(--color-border);
+  transition: transform var(--duration-normal) var(--ease-out-expo),
+              box-shadow var(--duration-normal) var(--ease-out-expo);
+}
+
+.layered-card:hover {
+  transform: translate(-0.25rem, -0.25rem) !important;
+  box-shadow: 0.75rem 0.75rem 0px 0px rgba(17,17,17,0.15) !important;
+}
+
+/* ─── Glassmorphism (for header) ─────────────────────────────────── */
+.glass {
+  background: rgba(244, 241, 235, 0.8);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+/* ─── Duotone Portrait Filter ────────────────────────────────────── */
+.duotone-portrait {
+  filter: grayscale(100%) contrast(1.2) brightness(1.1);
+  mix-blend-mode: multiply;
+}
+
+.duotone-container {
+  background: linear-gradient(135deg, var(--color-teal-shadow) 0%, var(--color-accent) 100%);
+  position: relative;
+  overflow: hidden;
+}
+
+/* ─── Reduced Motion ─────────────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+    transform: none !important;
+  }
+}
+
+/* ─── Responsive Typography ──────────────────────────────────────── */
+@media (max-width: 768px) {
+  :root {
+    --text-display: 3.5rem;
+    --text-h1: 3rem;
+    --text-h2: 2.5rem;
+    --text-h3: 1.75rem;
+    --text-h4: 1.25rem;
+    --spacing-section: 6rem;
+    --spacing-block: 3rem;
+  }
+}
+
+@media (max-width: 375px) {
+  :root {
+    --text-display: 2.5rem;
+    --text-h1: 2.5rem;
+    --text-h2: 2rem;
+    --spacing-section: 4rem;
+  }
+}

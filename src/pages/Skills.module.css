@@ -1,0 +1,13 @@
+@reference "../index.css";
+
+.mainWrapper {
+  @apply pt-8 pb-16;
+}
+
+.skillsGrid {
+  @apply grid grid-cols-1 md:grid-cols-2 gap-6 mt-16;
+}
+
+.skillCard {
+  @apply bg-[var(--color-surface)] border border-[var(--color-border-subtle)] rounded-2xl p-6 md:p-8 flex flex-col h-full hover:border-[var(--color-accent)] transition-colors duration-300;
+}

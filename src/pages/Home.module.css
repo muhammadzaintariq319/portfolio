@@ -1,0 +1,17 @@
+@reference "../index.css";
+
+.mainWrapper {
+  @apply pt-8;
+}
+
+.heroSection {
+  @apply relative flex flex-col justify-center;
+}
+
+.featuredSection {
+  @apply bg-white/50 border-t border-[var(--color-border-subtle)];
+}
+
+.ctaSection {
+  @apply bg-[var(--color-surface)] border-y border-[var(--color-border)] pb-16;
+}

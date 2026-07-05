@@ -1,0 +1,13 @@
+@reference "../index.css";
+
+.mainWrapper {
+  @apply pt-8 pb-16;
+}
+
+.contactGrid {
+  @apply grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-start mt-4;
+}
+
+.infoCard {
+  @apply bg-[var(--color-surface)] border border-[var(--color-border-subtle)] rounded-2xl p-8;
+}

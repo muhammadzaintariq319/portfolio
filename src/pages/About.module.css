@@ -1,0 +1,13 @@
+@reference "../index.css";
+
+.mainWrapper {
+  @apply pt-8 pb-16;
+}
+
+.heroSection {
+  @apply pb-4;
+}
+
+.timelineSection {
+  @apply py-16 border-t border-[var(--color-border-subtle)];
+}
