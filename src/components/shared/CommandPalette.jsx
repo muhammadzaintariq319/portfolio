@@ -200,7 +200,7 @@ export function CommandPalette({ isOpen, onClose }) {
                       }
                         </div>
                         {globalIndex === selectedIndex &&
-                    <ArrowRight size={14} className="shrink-0 opacity-50" />
+                    <ArrowRight size={14} strokeWidth={1.5} className="shrink-0 opacity-50" />
                     }
                       </button>);
 

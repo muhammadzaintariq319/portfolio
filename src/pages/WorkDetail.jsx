@@ -1,5 +1,5 @@
 import { useParams, Link } from 'react-router-dom';
-import { ArrowLeft, ArrowRight, Calendar, User, Wrench, CheckCircle } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Calendar, User, Wrench, CheckCircle, Database, Monitor, Server } from 'lucide-react';
 import { projects } from '@/content/projects';
 import styles from './WorkDetail.module.css';
 import { SectionReveal } from '@/components/shared/SectionReveal';
@@ -13,7 +13,7 @@ export default function WorkDetail() {
   if (!project) {
     return (
       <main className="w-full flex justify-center pt-28 pb-[var(--spacing-section)]">
-        <div className="w-full max-w-4xl px-6 md:px-12 flex flex-col text-center">
+        <div className="container-narrow px-6 md:px-10 flex flex-col text-center">
           <h1 className="font-display text-2xl font-bold text-[var(--color-text-primary)]">
             Project not found
           </h1>
@@ -42,7 +42,7 @@ export default function WorkDetail() {
 
   return (
     <main className={styles.mainWrapper}>
-      <div className={styles.container}>
+      <div className="container-narrow px-6 md:px-10 flex flex-col">
         {/* Back Link */}
         <SectionReveal>
           <Link
@@ -121,12 +121,12 @@ export default function WorkDetail() {
 
         {/* Hero Visual Placeholder */}
         <SectionReveal delay={0.25}>
-          <div className="mt-10 w-full rounded-2xl overflow-hidden shadow-sm border border-[var(--color-border-subtle)] bg-[var(--color-surface)] aspect-[16/9] relative flex items-center justify-center">
+          <div className="mt-10 w-full rounded-2xl overflow-hidden shadow-sm border border-slate-200/60 bg-slate-50 aspect-[16/9] relative flex items-center justify-center">
             {project.image ? (
               <img src={project.image} alt={project.title} className="w-full h-full object-cover object-top" />
             ) : (
-              <div className="absolute inset-0 flex flex-col items-center justify-center bg-gray-50 text-gray-400">
-                <div className="w-16 h-16 rounded-2xl bg-gray-200 mb-4" />
+              <div className="absolute inset-0 flex flex-col items-center justify-center bg-slate-50 text-slate-400">
+                <div className="w-16 h-16 rounded-2xl bg-slate-200 mb-4" />
                 <span className="text-sm font-medium">Hero Image Placeholder</span>
               </div>
             )}
@@ -134,11 +134,11 @@ export default function WorkDetail() {
         </SectionReveal>
 
         {/* Content Wrapper */}
-        <div className="space-y-10 mt-24 md:mt-32">
+        <div className="space-y-10 mt-16 md:mt-24">
           
           {/* Problem */}
           <SectionReveal delay={0.1}>
-            <div className={styles.sectionWrapper}>
+            <div className={styles.cardSection}>
               <h2 className={styles.sectionHeading}>
                 The Problem
               </h2>
@@ -155,16 +155,32 @@ export default function WorkDetail() {
                 Process
               </h2>
               <div className="space-y-6 mt-6">
-                {project.process.map((step, i) => (
-                  <div key={i} className="flex gap-5">
-                    <div className="flex-shrink-0 w-8 h-8 rounded-full bg-[var(--color-accent-muted)] text-[var(--color-accent)] flex items-center justify-center text-sm font-bold">
-                      {i + 1}
+                {project.process.map((step, i) => {
+                  const getProcessIcon = (stepText, index) => {
+                    const text = stepText.toLowerCase();
+                    if (text.includes('database') || text.includes('mysql')) {
+                      return <Database size={18} strokeWidth={1.5} className="shrink-0" />;
+                    }
+                    if (text.includes('frontend') || text.includes('react') || text.includes('interface')) {
+                      return <Monitor size={18} strokeWidth={1.5} className="shrink-0" />;
+                    }
+                    if (text.includes('backend') || text.includes('php') || text.includes('api')) {
+                      return <Server size={18} strokeWidth={1.5} className="shrink-0" />;
+                    }
+                    return <span className="font-bold">{index + 1}</span>;
+                  };
+
+                  return (
+                    <div key={i} className="flex gap-5">
+                      <div className="flex-shrink-0 w-8 h-8 rounded-full bg-[var(--color-accent-muted)] text-[var(--color-accent)] flex items-center justify-center text-sm">
+                        {getProcessIcon(step, i)}
+                      </div>
+                      <p className={`${styles.bodyText} pt-0.5`}>
+                        {step}
+                      </p>
                     </div>
-                    <p className={`${styles.bodyText} pt-0.5`}>
-                      {step}
-                    </p>
-                  </div>
-                ))}
+                  );
+                })}
               </div>
             </div>
           </SectionReveal>
@@ -186,6 +202,27 @@ export default function WorkDetail() {
               </div>
             </div>
           </SectionReveal>
+
+          {/* Quality Assurance */}
+          {project.qa && (
+            <SectionReveal delay={0.1}>
+              <div className={styles.cardSection}>
+                <h2 className={styles.sectionHeading}>
+                  Quality Assurance
+                </h2>
+                <ul className={`${styles.bulletList} mt-6 space-y-4`}>
+                  {project.qa.map((qaItem, i) => (
+                    <li key={i} className={styles.bulletItem}>
+                      <CheckCircle size={20} className="text-[var(--color-accent)] shrink-0 mt-1" />
+                      <span className={`${styles.bodyText}`}>
+                        {qaItem}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </SectionReveal>
+          )}
 
           {/* Tools */}
           <SectionReveal delay={0.1}>
@@ -228,13 +265,13 @@ export default function WorkDetail() {
         <SectionReveal delay={0.1}>
           <div className="flex justify-center gap-4 mt-16 mb-16 flex-wrap">
             {!project.hideViewProject && (
-              <a href={project.liveUrl || '#'} target="_blank" rel="noopener noreferrer" className={styles['btn-primary']}>
-                View Project ↗
+              <a href={project.liveUrl || '#'} target="_blank" rel="noopener noreferrer" className={`${styles['btn-primary']} gap-2 group`}>
+                View Project <ArrowRight size={18} strokeWidth={1.5} className="group-hover:translate-x-1 transition-transform shrink-0" />
               </a>
             )}
             {project.figmaUrl && (
-              <a href={project.figmaUrl} target="_blank" rel="noopener noreferrer" className={styles['btn-figma']}>
-                View Figma ↗
+              <a href={project.figmaUrl} target="_blank" rel="noopener noreferrer" className={`${styles['btn-figma']} gap-2 group`}>
+                View Figma <ArrowRight size={18} strokeWidth={1.5} className="group-hover:translate-x-1 transition-transform shrink-0" />
               </a>
             )}
           </div>
@@ -263,7 +300,7 @@ export default function WorkDetail() {
                 className="group flex flex-col items-end gap-2 text-right hover:opacity-80 transition-opacity w-[45%] overflow-hidden ml-auto">
                 <div className="flex items-center gap-2 text-sm font-medium text-[var(--color-text-tertiary)] group-hover:text-[var(--color-accent)] transition-colors">
                   Next
-                  <ArrowRight size={16} className="group-hover:translate-x-1 transition-transform shrink-0" />
+                  <ArrowRight size={18} strokeWidth={1.5} className="group-hover:translate-x-1 transition-transform shrink-0" />
                 </div>
                 <div className="text-xl md:text-2xl font-semibold tracking-tight text-[var(--color-text-primary)] truncate w-full text-right">
                   {nextProject.title}

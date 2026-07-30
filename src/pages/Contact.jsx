@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import styles from './Contact.module.css';
-import { Mail, MapPin, ArrowUpRight } from 'lucide-react';
+import { Mail, MapPin, ArrowUpRight, ArrowRight } from 'lucide-react';
 import { GithubIcon, LinkedinIcon } from '@/components/shared/BrandIcons';
 import { profile } from '@/content/profile';
 import { SectionReveal } from '@/components/shared/SectionReveal';
@@ -97,8 +97,7 @@ export default function Contact() {
           <div className="w-full">
             <SectionReveal>
               <h1
-                className="font-display text-[var(--color-text-primary)] mb-6 leading-none"
-                style={{ fontSize: 'var(--text-h1)' }}>
+                className="font-display text-3xl md:text-5xl lg:text-6xl text-[var(--color-text-primary)] mb-6 leading-none sm:max-w-[80%] md:max-w-[50%]">
 
                 LET'S WORK
                 <br />
@@ -170,7 +169,7 @@ export default function Contact() {
                     <button
                       onClick={() => setIsSubmitted(false)}
                       className="btn-pill-outline w-full">
-                      
+
                       Send Another Message
                     </button>
                   </div> :
@@ -236,11 +235,15 @@ export default function Contact() {
                       type="submit"
                       disabled={isSubmitting}
                       className={cn(
-                        'btn-pill w-full py-4 2xl:py-6 2xl:text-lg mt-2',
+                        'btn-pill w-full py-4 2xl:py-6 2xl:text-lg mt-2 group',
                         isSubmitting && 'opacity-70 cursor-not-allowed'
                       )}>
-                      
-                      {isSubmitting ? 'Sending...' : 'Send Message +'}
+
+                      {isSubmitting ? 'Sending...' : (
+                        <>
+                          Send Message <ArrowRight size={18} strokeWidth={1.5} className="group-hover:translate-x-1 transition-transform shrink-0" />
+                        </>
+                      )}
                     </button>
                   </form>
                 }

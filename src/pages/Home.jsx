@@ -19,7 +19,7 @@ export default function Home() {
       <section className={styles.heroSection} style={{ paddingBottom: 'var(--spacing-element)' }} aria-label="Hero">
         <div className="container-main relative z-10 flex flex-col gap-8 md:gap-12 2xl:gap-16">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
-            
+
             {/* Left Column — Text */}
             <div className="lg:col-span-7 z-20">
               <SectionReveal>
@@ -30,15 +30,12 @@ export default function Home() {
 
               <SectionReveal delay={0.1}>
                 <h1
-                  className="font-display italic text-[var(--color-text-primary)] -ml-1 md:-ml-2"
-                  style={{ fontSize: 'var(--text-display)', lineHeight: 0.9 }}>
-                  
+                  className="font-display max-w-[85%] sm:max-w-[80%] md:max-w-[50%] text-2xl sm:text-3xl md:text-5xl italic text-[var(--color-text-primary)] -ml-1 md:-ml-2"
+                  style={{ lineHeight: 0.9 }}>
+
                   I TEST WHAT
-                  <br />
-                  I <span className="font-accent text-[var(--color-accent)] pr-4">Design</span>
-                  <br />
-                  AND DESIGN
-                  <br />
+                  I <span className="font-accent text-[var(--color-accent)] pr-1">Design</span> AND DESIGN
+
                   WHAT I BUILD.
                 </h1>
               </SectionReveal>
@@ -47,23 +44,23 @@ export default function Home() {
                 <p
                   className="mt-8 max-w-xl 2xl:max-w-3xl text-[var(--color-text-secondary)] leading-relaxed"
                   style={{ fontSize: 'var(--text-body-lg)' }}>
-                  
+
                   {profile.positioningStatement}
                 </p>
               </SectionReveal>
 
               <SectionReveal delay={0.3}>
-                <div className="mt-10 flex flex-wrap gap-4">
+                <div className="mt-10 flex flex-col sm:flex-row flex-wrap gap-4">
                   <Link
                     to="/work"
                     className="btn-pill group">
-                    
-                    VIEW MY WORK <ArrowRight size={18} className="ml-1 group-hover:translate-x-1 transition-transform" />
+
+                    VIEW MY WORK <ArrowRight size={18} strokeWidth={1.5} className="group-hover:translate-x-1 transition-transform shrink-0" />
                   </Link>
                   <Link
                     to="/contact"
                     className="btn-pill-outline">
-                    
+
                     GET IN TOUCH
                   </Link>
                 </div>
@@ -76,24 +73,24 @@ export default function Home() {
                 <div className="relative w-full aspect-[4/5] max-w-sm xl:max-w-md mx-auto lg:ml-auto rounded-[100px] md:rounded-[200px] overflow-hidden duotone-container shadow-2xl rotate-3 hover:rotate-0 transition-transform duration-500 ease-out border-8 border-white/50">
                   {/* Decorative element if image is missing */}
                   <div className="absolute inset-0 bg-gradient-to-tr from-[var(--color-teal-shadow)] to-[var(--color-accent)] opacity-80 mix-blend-overlay" />
-                  
+
                   <img
                     src="/images/headshot.png"
                     alt="Muhammad Zain Tariq"
-                    className="relative z-10 w-full h-full object-cover scale-110 origin-center"
+                    className="relative z-10 w-full h-full object-cover scale-115 origin-center"
                     onError={(e) => {
                       // Fallback to a solid color if image is missing
                       e.currentTarget.style.display = 'none';
                     }} />
                 </div>
               </SectionReveal>
-              
+
               {/* Decorative floating accent */}
               <motion.div
                 className="absolute -bottom-8 -left-8 md:-left-16 w-32 h-32 rounded-full border border-[var(--color-accent)] opacity-30"
                 animate={{ rotate: 360 }}
                 transition={{ duration: 20, repeat: Infinity, ease: "linear" }} />
-              
+
             </div>
           </div>
 
@@ -101,16 +98,16 @@ export default function Home() {
           <SectionReveal delay={0.4}>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-12 lg:gap-16">
               {profile.metrics.map((metric, i) =>
-              <div
-                key={metric.label}
-                className="layered-card bg-[var(--color-surface)] relative p-6 md:p-8 lg:p-12 xl:p-16 flex flex-col justify-center shadow-xl border border-[var(--color-border-subtle)]"
-                style={{ transform: `rotate(${i === 0 ? '-2deg' : i === 1 ? '3deg' : '-2deg'})` }}>
-                
+                <div
+                  key={metric.label}
+                  className="layered-card bg-[var(--color-surface)] relative p-6 md:p-8 lg:p-12 xl:p-16 flex flex-col justify-center shadow-xl border border-[var(--color-border-subtle)]"
+                  style={{ transform: `rotate(${i === 0 ? '-2deg' : i === 1 ? '3deg' : '-2deg'})` }}>
+
                   <MetricCounter
-                  value={metric.value}
-                  label={metric.label}
-                  description={metric.description} />
-                
+                    value={metric.value}
+                    label={metric.label}
+                    description={metric.description} />
+
                 </div>
               )}
             </div>
@@ -127,7 +124,7 @@ export default function Home() {
                 <h2
                   className="font-display text-[var(--color-text-primary)]"
                   style={{ fontSize: 'var(--text-h2)' }}>
-                  
+
                   FEATURED <span className="font-accent text-[var(--color-accent)]">Work</span>
                 </h2>
                 <p className="mt-4 text-[var(--color-text-secondary)] text-lg">
@@ -136,23 +133,23 @@ export default function Home() {
               </div>
               <Link
                 to="/work"
-                className="btn-pill-outline hidden md:inline-flex">
-                
-                View All +
+                className="btn-pill-outline group hidden md:inline-flex">
+
+                View All <ArrowRight size={18} strokeWidth={1.5} className="group-hover:translate-x-1 transition-transform shrink-0" />
               </Link>
             </div>
           </SectionReveal>
 
           <StaggerContainer className="mt-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 md:gap-6">
             {featuredProjects.map((project, i) =>
-            <motion.div
-              key={project.slug}
-              variants={staggerItem}
-              className="relative"
-              style={{
-                marginTop: i === 1 ? '2rem' : i === 2 ? '4rem' : '0' // Staggered masonry feel
-              }}>
-              
+              <motion.div
+                key={project.slug}
+                variants={staggerItem}
+                className="relative"
+                style={{
+                  marginTop: i === 1 ? '2rem' : i === 2 ? '4rem' : '0' // Staggered masonry feel
+                }}>
+
                 <ProjectCard project={project} />
               </motion.div>
             )}
@@ -161,9 +158,9 @@ export default function Home() {
           <SectionReveal className="mt-12 md:hidden">
             <Link
               to="/work"
-              className="btn-pill-outline w-full">
-              
-              View All Projects +
+              className="btn-pill-outline group w-full">
+
+              View All Projects <ArrowRight size={18} strokeWidth={1.5} className="group-hover:translate-x-1 transition-transform shrink-0" />
             </Link>
           </SectionReveal>
         </div>
@@ -176,7 +173,7 @@ export default function Home() {
             <h2
               className="font-display text-[var(--color-text-primary)]"
               style={{ fontSize: 'var(--text-h2)', lineHeight: 1 }}>
-              
+
               NOT JUST ANOTHER
               <br />
               <span className="font-accent text-[var(--color-accent)]">Portfolio.</span>
@@ -194,9 +191,9 @@ export default function Home() {
             <div className="mt-20 flex justify-center">
               <Link
                 to="/about"
-                className="btn-pill">
-                
-                Learn More About Me +
+                className="btn-pill group">
+
+                Learn More About Me <ArrowRight size={18} strokeWidth={1.5} className="group-hover:translate-x-1 transition-transform shrink-0" />
               </Link>
             </div>
           </SectionReveal>

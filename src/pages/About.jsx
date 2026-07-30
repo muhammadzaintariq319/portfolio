@@ -13,8 +13,8 @@ export default function About() {
     <main className={styles.mainWrapper}>
       <div className="container-narrow">
         <SectionReveal>
-          <div className="max-w-3xl mb-16">
-            <h1 className="font-display text-4xl md:text-5xl text-[var(--color-text-primary)] mb-6 leading-none">
+          <div className="max-w-3xl mb-8">
+            <h1 className="font-display text-3xl md:text-5xl lg:text-6xl text-[var(--color-text-primary)] mb-6 leading-none">
               ABOUT
               <br />
               <span className="font-accent text-[var(--color-accent)]">Me</span>
@@ -27,7 +27,7 @@ export default function About() {
 
         {/* ─── Hero ──────────────────────────────────────────────── */}
         <section className={styles.heroSection}>
-          <div className="mt-12">
+          <div className="mt-2">
             {profile.bio && profile.bio.split('\n').map((paragraph, index) =>
               <p key={index} className="mb-6 text-lg leading-relaxed text-[var(--color-text-secondary)]">
                 {paragraph}
@@ -40,16 +40,16 @@ export default function About() {
         <SectionReveal delay={0.1}>
 
           {/* MAIN CONTAINER: Yahan space-y-24 aur space-y-32 in teeno sections ko alag karega */}
-          <div className="mt-4 md:mt-6 space-y-24 md:space-y-32">
+          <div className="mt-4 md:mt-6 space-y-12 md:space-y-16">
 
             {/* EXPERIENCE SECTION */}
-            <div className="mb-24 md:mb-32">
+            <div className="relative">
               {/* EXPERIENCE HEADER */}
               <div className="relative mb-12 mt-4 flex items-center ml-6 md:ml-10">
                 <div className="absolute top-1/2 -translate-y-1/2 bg-[var(--color-background)] py-2" style={{ left: '-13px' }}>
                   <Briefcase size={24} className="text-[var(--color-accent)]" />
                 </div>
-                <h2 className="font-display text-3xl md:text-4xl font-black uppercase tracking-tight text-[var(--color-text-primary)]" style={{ paddingLeft: '3.5rem' }}>
+                <h2 className="font-display text-2xl md:text-4xl font-black uppercase tracking-tight text-[var(--color-text-primary)]" style={{ paddingLeft: '3.5rem' }}>
                   EXPERIENCE
                 </h2>
               </div>
@@ -82,13 +82,13 @@ export default function About() {
             </div>
 
             {/* EDUCATION SECTION */}
-            <div className="mb-24 md:mb-32">
+            <div className="relative">
               {/* EDUCATION HEADER */}
               <div className="relative mb-12 flex items-center ml-6 md:ml-10">
                 <div className="absolute top-1/2 -translate-y-1/2 bg-[var(--color-background)] py-2" style={{ left: '-13px' }}>
                   <GraduationCap size={24} className="text-[var(--color-accent)]" />
                 </div>
-                <h2 className="font-display text-3xl md:text-4xl font-black uppercase tracking-tight text-[var(--color-text-primary)]" style={{ paddingLeft: '3.5rem' }}>
+                <h2 className="font-display text-2xl md:text-4xl font-black uppercase tracking-tight text-[var(--color-text-primary)]" style={{ paddingLeft: '3.5rem' }}>
                   EDUCATION
                 </h2>
               </div>
@@ -118,13 +118,13 @@ export default function About() {
             </div>
 
             {/* CERTIFICATIONS SECTION */}
-            <div className="mb-24 md:mb-32">
+            <div className="relative">
               {/* CERTIFICATIONS HEADER */}
               <div className="relative flex items-center ml-6 md:ml-10">
                 <div className="absolute top-1/2 -translate-y-1/2 bg-[var(--color-background)] py-2" style={{ left: '-13px' }}>
                   <Award size={24} className="text-[var(--color-accent)]" />
                 </div>
-                <h2 className="font-display text-3xl md:text-4xl font-black uppercase tracking-tight text-[var(--color-text-primary)]" style={{ paddingLeft: '3.5rem' }}>
+                <h2 className="font-display text-2xl md:text-4xl font-black uppercase tracking-tight text-[var(--color-text-primary)]" style={{ paddingLeft: '3.5rem' }}>
                   CERTIFICATIONS
                 </h2>
               </div>
@@ -149,18 +149,31 @@ export default function About() {
         </SectionReveal>
 
         {/* CTA */}
-        <SectionReveal delay={0.1} className="mt-16 md:mt-24">
-          <div className="flex flex-col items-center text-center">
-            <p className="text-lg md:text-xl text-gray-700 font-medium">
+        <SectionReveal delay={0.1} className="mt-16 md:mt-24 w-full">
+          <div className="flex flex-col items-center text-center mt-4 w-full">
+            <p className="text-lg md:text-xl text-gray-700 font-medium px-4">
               Want to see how I put all of this into practice?
             </p>
-            <div className="mt-16 flex flex-wrap justify-center gap-4">
-              <Link to="/work" className="bg-[var(--color-accent)] text-white hover:opacity-90 hover:shadow-[0_0_20px_var(--color-accent)] transition-all duration-300 ease-in-out flex items-center justify-center gap-2 font-bold rounded-full text-sm tracking-wide" style={{ padding: '0.85rem 2.25rem' }}>
-                VIEW MY WORK &rarr;
+
+            {/* Buttons Container */}
+            <div className="mt-10 flex flex-col sm:flex-row flex-wrap gap-4 w-full sm:px-6 justify-center">
+
+              {/* Button 1 */}
+              <Link
+                to="/work"
+                className="w-full sm:w-auto bg-[var(--color-accent)] text-white hover:opacity-90 hover:shadow-[0_0_20px_var(--color-accent)] transition-all duration-300 ease-in-out flex items-center justify-center gap-2 font-bold rounded-full text-sm tracking-wide py-3.5 px-9 group"
+              >
+                VIEW MY WORK <ArrowRight size={18} strokeWidth={1.5} className="group-hover:translate-x-1 transition-transform shrink-0" />
               </Link>
-              <Link to="/contact" className="bg-transparent text-black border-2 border-black hover:bg-black hover:text-white transition-colors flex items-center justify-center font-bold rounded-full text-sm tracking-wide" style={{ padding: '0.85rem 2.25rem' }}>
+
+              {/* Button 2 */}
+              <Link
+                to="/contact"
+                className="w-full sm:w-auto bg-transparent text-black border-2 border-black hover:bg-black hover:text-white transition-colors flex items-center justify-center font-bold rounded-full text-sm tracking-wide py-3.5 px-9"
+              >
                 GET IN TOUCH
               </Link>
+
             </div>
           </div>
         </SectionReveal>

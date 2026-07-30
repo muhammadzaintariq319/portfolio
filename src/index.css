@@ -3,21 +3,23 @@
 
 @theme {
   /* Editorial Palette */
-  --color-bg: #F4F1EB; /* Warm sand/cream base */
+  --color-bg: #F4F1EB;
+  /* Warm sand/cream base */
   --color-bg-secondary: #EAE6DF;
   --color-surface: #FFFFFF;
   --color-surface-hover: #F9F9F9;
   --color-border: #D1CDDA;
   --color-border-subtle: #E2DFE9;
-  
+
   --color-text-primary: #111111;
   --color-text-secondary: #4A4A4A;
   --color-text-tertiary: #71717A;
-  
-  --color-accent: #E56B55; /* Soft coral/orange accent */
+
+  --color-accent: #E56B55;
+  /* Soft coral/orange accent */
   --color-accent-hover: #D9534F;
   --color-accent-muted: rgba(229, 107, 85, 0.15);
-  
+
   --color-teal-shadow: #19525C;
   --color-teal-highlight: #A8D5C8;
 
@@ -60,12 +62,6 @@
   --duration-slow: 500ms;
 }
 
-/* ─── Base Styles ────────────────────────────────────────────────── */
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
 
 html {
   text-rendering: optimizeLegibility;
@@ -90,7 +86,12 @@ body {
 }
 
 /* ─── Typography ─────────────────────────────────────────────────── */
-h1, h2, h3, h4, h5, h6 {
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
   font-family: var(--font-display);
   font-weight: 900;
   line-height: 1.4;
@@ -146,6 +147,12 @@ h1, h2, h3, h4, h5, h6 {
   padding: 0 1.5rem;
 }
 
+@media screen and (max-width: 678px) {
+  .container-narrow {
+    padding: 0;
+  }
+}
+
 /* Pill CTA Style */
 .btn-pill {
   display: inline-flex;
@@ -162,7 +169,7 @@ h1, h2, h3, h4, h5, h6 {
   letter-spacing: 0.05em;
   transition: all var(--duration-normal) var(--ease-out-expo);
   border: 2px solid transparent;
-  box-shadow: 0 4px 14px 0 rgba(0,0,0,0.1);
+  box-shadow: 0 4px 14px 0 rgba(0, 0, 0, 0.1);
 }
 
 .btn-pill:hover {
@@ -170,7 +177,7 @@ h1, h2, h3, h4, h5, h6 {
   color: var(--color-text-primary);
   border-color: var(--color-text-primary);
   transform: translateY(-2px) scale(1.02);
-  box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
 }
 
 .btn-pill-outline {
@@ -199,15 +206,15 @@ h1, h2, h3, h4, h5, h6 {
 .layered-card {
   background-color: var(--color-surface);
   padding: clamp(1.5rem, 4vw, 2.5rem);
-  box-shadow: 0.5rem 0.5rem 0px 0px rgba(17,17,17,0.1);
+  box-shadow: 0.5rem 0.5rem 0px 0px rgba(17, 17, 17, 0.1);
   border: 1px solid var(--color-border);
   transition: transform var(--duration-normal) var(--ease-out-expo),
-              box-shadow var(--duration-normal) var(--ease-out-expo);
+    box-shadow var(--duration-normal) var(--ease-out-expo);
 }
 
 .layered-card:hover {
   transform: translate(-0.25rem, -0.25rem) !important;
-  box-shadow: 0.75rem 0.75rem 0px 0px rgba(17,17,17,0.15) !important;
+  box-shadow: 0.75rem 0.75rem 0px 0px rgba(17, 17, 17, 0.15) !important;
 }
 
 /* ─── Glassmorphism (for header) ─────────────────────────────────── */
@@ -231,7 +238,10 @@ h1, h2, h3, h4, h5, h6 {
 
 /* ─── Reduced Motion ─────────────────────────────────────────────── */
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
+
+  *,
+  *::before,
+  *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;

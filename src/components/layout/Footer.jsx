@@ -6,14 +6,14 @@ export function Footer() {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="border-t border-[var(--color-border)] mt-auto pt-12" role="contentinfo">
+    <footer className="border-t border-[var(--color-border)] mt-auto pt-4" role="contentinfo">
       <div className="container-main pb-12 md:pb-16">
         <div className="flex flex-col md:flex-row items-center justify-between gap-6">
-          <div className="text-center md:text-left">
+          <div className="flex flex-col items-start gap-1">
             <p className="font-display text-lg font-semibold text-[var(--color-text-primary)]">
               ZT<span className="text-[var(--color-accent)]">.</span>
             </p>
-            <p className="mt-1 text-sm text-[var(--color-text-tertiary)]">
+            <p className="text-sm text-[var(--color-text-tertiary)] mb-4">
               {profile.role}
             </p>
           </div>
@@ -24,7 +24,7 @@ export function Footer() {
               className="p-2.5 rounded-[var(--radius-md)] text-[var(--color-text-secondary)] hover:text-[var(--color-accent)] hover:bg-[var(--color-accent-muted)] transition-all"
               style={{ transitionDuration: 'var(--duration-fast)' }}
               aria-label="Send email">
-              
+
               <Mail size={18} />
             </a>
             <a
@@ -34,7 +34,7 @@ export function Footer() {
               className="p-2.5 rounded-[var(--radius-md)] text-[var(--color-text-secondary)] hover:text-[var(--color-accent)] hover:bg-[var(--color-accent-muted)] transition-all"
               style={{ transitionDuration: 'var(--duration-fast)' }}
               aria-label="LinkedIn profile">
-              
+
               <LinkedinIcon size={18} />
             </a>
             <a
@@ -44,18 +44,10 @@ export function Footer() {
               className="p-2.5 rounded-[var(--radius-md)] text-[var(--color-text-secondary)] hover:text-[var(--color-accent)] hover:bg-[var(--color-accent-muted)] transition-all"
               style={{ transitionDuration: 'var(--duration-fast)' }}
               aria-label="GitHub profile">
-              
+
               <GithubIcon size={18} />
             </a>
           </div>
-        </div>
-
-        <div className="mt-8 pt-6 border-t border-[var(--color-border-subtle)] text-center">
-          <p className="text-sm text-[var(--color-text-tertiary)] flex items-center justify-center gap-1.5">
-            © {currentYear} Muhammad Zain Tariq. Built with
-            <Heart size={12} className="text-[var(--color-accent)]" />
-            and attention to detail.
-          </p>
         </div>
       </div>
     </footer>);

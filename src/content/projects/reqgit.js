@@ -23,6 +23,10 @@ export const reqgit = {
     'Managing state across a complex full-stack application requires strict architectural patterns',
     'Optimizing database queries significantly improves the perceived performance of the React frontend'
   ],
+  qa: [
+    'Conducted comprehensive manual testing of SRS version control workflows to verify commit and rollback integrity',
+    'Validated database schema constraints and data integrity in MySQL during concurrent requirements modifications'
+  ],
   tools: ['React.js', 'PHP', 'MySQL', 'Full-Stack Development'],
   heroColor: '#3B82F6'
 };
